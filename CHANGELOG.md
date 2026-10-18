@@ -79,3 +79,9 @@ are now handled correctly.
 ## [0.4.3]
 
 - Added configuration setting `js-index.defaultPatterns` for specifying a default set of patterns to use when no patterns are specified in the index marker.
+
+## [0.5.0]
+
+- Added configuration setting `js-index.acronyms` (default: `["URL", "HTTP"]`). These words are kept fully uppercase in `${variable}` and the `camel` and `pascal` modifiers, e.g. `fetchURL` or `HTTPClient`.
+
+> NOTE: this changes the output for existing names containing `Url` or `Http`. Set `js-index.acronyms` to `[]` to keep the old behaviour.

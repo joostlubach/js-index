@@ -1,7 +1,9 @@
 import {camelCase, upperFirst, snakeCase, kebabCase, startCase} from 'lodash'
+import {applyAcronyms} from './util'
 
 export interface Options {
-  quotes?: 'double' | 'single'
+  quotes?:   'double' | 'single'
+  acronyms?: string[]
 }
 
 export interface Interpolation {
@@ -16,11 +18,11 @@ export interface InterpolationOptions {
 const INTERPOLATION_REGEXP = /(?:\\)?\$\{(.*?)\}/g
 const PARSE_REGEXP = /^(.*?)(?:\/(.+)\/(.*)\/(.*?))?(?::(.*))?$/
 
-const MODIFIERS = {
+const MODIFIERS: {[name: string]: (s: string, options: Options) => string} = {
   lower:  (s: string) => s.toLowerCase(),
   upper:  (s: string) => s.toUpperCase(),
-  camel:  camelCase,
-  pascal: (s: string) => upperFirst(camelCase(s)),
+  camel:  (s: string, options: Options) => applyAcronyms(camelCase(s), options.acronyms || []),
+  pascal: (s: string, options: Options) => applyAcronyms(upperFirst(camelCase(s)), options.acronyms || []),
   kebab:  kebabCase,
   snake:  snakeCase,
   dot:    (s: string) => kebabCase(s).replace(/-/g, '.'),
@@ -70,7 +72,7 @@ export default class Interpolator {
         replacement = replacement.replace(regexp, replace)
       }
       for (const modifier of modifiers) {
-        replacement = modifier(replacement)
+        replacement = modifier(replacement, this.options)
       }
       if (quoted) {
         replacement = this.quote(replacement)

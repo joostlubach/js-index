@@ -3,7 +3,7 @@ import * as Path from 'path'
 import * as FS from 'fs'
 import Aligner from './Aligner'
 import Interpolator from './Interpolator'
-import {lazyCamelCase} from './util'
+import {applyAcronyms, lazyCamelCase} from './util'
 
 interface IndexMarker {
 	root?:    string
@@ -25,7 +25,7 @@ export default class IndexManifest {
 	constructor(private document: vscode.TextDocument) {}
 
 	buildIndex(dir: string, curdir: string, patterns: Pattern[], template: string, indent: string) {
-		const {quotes, alignmentMarker} = vscode.workspace.getConfiguration('js-index')
+		const {quotes, alignmentMarker, acronyms} = vscode.workspace.getConfiguration('js-index')
 		const aligner = new Aligner(alignmentMarker)
 		
 		const names  = this.getFilenames(dir, patterns)
@@ -34,8 +34,8 @@ export default class IndexManifest {
 		const lines = names.map(name => {
 			const nameWithoutExtension = name.replace(/\.[^.]*?$/, '')
 
-			const interpolator = new Interpolator({quotes})
-			const variable = lazyCamelCase(nameWithoutExtension)
+			const interpolator = new Interpolator({quotes, acronyms})
+			const variable = applyAcronyms(lazyCamelCase(nameWithoutExtension), acronyms || [])
 
 			interpolator.add('name', name, {quoted: true})
 			interpolator.add('variable', variable)

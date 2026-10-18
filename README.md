@@ -60,6 +60,8 @@ The following placeholders can be used:
 - `${name}`: the file name, without extension (e.g. `'fileOne'`)
 - `${variable}`: the corresponding variable name, derived from the file name but camel cased (e.g. `FileOne`)
 
+Acronyms configured in the `js-index.acronyms` setting (default: `URL` and `HTTP`) are kept in full uppercase in `${variable}` and the `camel` and `pascal` modifiers, e.g. `url-parser` becomes `URLParser` (pascal) or `urlParser` (camel).
+
 ### Search and replace
 
 You can add a regular expression suffix to search and replace.
