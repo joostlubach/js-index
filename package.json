@@ -79,19 +79,24 @@
   "scripts": {
     "vscode:prepublish": "tsc -p ./",
     "compile": "tsc -watch -p ./",
-    "postinstall": "node ./node_modules/vscode/bin/install",
-    "test": "node ./node_modules/vscode/bin/test",
+    "test": "tsc -p ./ && node ./out/test/runTest.js",
     "test:unit": "tsc -p ./ && mocha --ui tdd out/test/applyAcronyms.test.js out/test/Interpolator.test.js"
   },
   "devDependencies": {
-    "@types/lodash": "^4.14.110",
-    "@types/mocha": "^2.2.32",
-    "@types/node": "^6.0.40",
-    "mocha": "^2.3.3",
-    "typescript": "^4.1.5",
-    "vscode": "^1.1.37"
+    "@types/lodash": "^4.17.28",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.11",
+    "@types/vscode": "1.80.0",
+    "@vscode/test-electron": "^3.1.0",
+    "glob": "^15.0.2",
+    "mocha": "^12.0.3",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "lodash": "^4.17.21"
+    "lodash": "^4.18.1"
+  },
+  "resolutions": {
+    "mocha/glob": "^15.0.2",
+    "mocha/minimatch": "^11.0.11"
   }
 }
